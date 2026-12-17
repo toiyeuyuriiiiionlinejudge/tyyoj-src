@@ -34,21 +34,22 @@
 
 ## 🏛 Multi-Repository Architecture
 
-TYYOJ is partitioned across **9 modular Git repositories** under [`toiyeuyuriiiiionlinejudge`](https://github.com/toiyeuyuriiiiionlinejudge):
+TYYOJ is partitioned across **12 modular Git repositories** under [`toiyeuyuriiiiionlinejudge`](https://github.com/toiyeuyuriiiiionlinejudge):
 
 | Repository | Responsibilities | Primary Stack |
 |---|---|---|
-| [**`tyyoj-src`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-src) | Source-build umbrella, brand assets, Rust-only GHCR CI/CD release pipeline | Markdown, GitHub Actions |
+| [**`tyyoj-src`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-src) | Source-build umbrella orchestration and shared brand assets | Markdown, Bash |
 | [**`tyyoj`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj) | Lightweight prebuilt Product deployment repo (`deploy_prebuilt.sh`) | Podman Compose, Bash |
 | [**`tyyoj-docs`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-docs) | Default bilingual (`vi` + `en`) Prebuilt Product Docs served at `/docs/` | Docsify, Local PrismJS |
 | [**`tyyoj-docs-src`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-docs-src) | Dedicated bilingual (`vi` + `en`) build-from-source documentation | Docsify, Local PrismJS |
 | [**`tyyoj-shared`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-shared) | Core domain models, `Hex64Id`, 14 verdicts, 6 scoring engines, Elo math, URL SSRF guards | Rust (`tyyoj-shared`) |
-| [**`tyyoj-backend`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-backend) | REST API v2 (`:8000`), PostgreSQL SQLx (`001_initial_schema.sql`), 33-permission RBAC, TCP Bridge (`:9999`) | Rust (Axum, SQLx, Redis) |
-| [**`tyyoj-judge`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-judge) | Autonomous sandbox worker & `tyyoj-ide-runner`, `ptrace`/`wait4` limits, `testlib.h` checkers | Rust (Tokio, Linux Sandbox) |
+| [**`tyyoj-backend`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-backend) | REST API v2 (`:8000`), PostgreSQL SQLx (`001`–`004`), 33-permission RBAC, TCP Bridge (`:9999`), owns `tyyoj-backend:latest` CI/release | Rust (Axum, SQLx, Redis) |
+| [**`tyyoj-judge`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-judge) | Autonomous sandbox worker & `tyyoj-ide-runner`, owns `tyyoj-judge:latest` & `tyyoj-ide-runner:latest` CI/releases | Rust (Tokio, Linux Sandbox) |
 | [**`tyyoj-realtime`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-realtime) | Authenticated Socket.IO WebSocket gateway (`:3000`), per-IP flood protection | Node.js, Socket.IO |
 | [**`tyyoj-frontend`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-frontend) | React SPA, Admin editors, bilingual dictionary (`vi`/`en`), isolated custom script sandbox | React 19, TypeScript, Vite |
 | [**`tyyoj-media`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-media) | Offline KaTeX SVG rendering (LRU + Redis cache) and SSRF-hardened HMAC Camo proxy (`:8081`) | Node.js, KaTeX |
-| [**`tyyoj-infra`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-infra) | Port `7729` Nginx proxy, Podman Compose, `tyyoj-backup-prod`, isolated `:17729` test harness | Podman, Nginx, Python, Bash |
+| [**`tyyoj-infra`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-infra) | Port `7729` Nginx proxy, Podman Compose, `tyyoj-backup-prod`, source update scripts | Podman, Nginx, Python, Bash |
+| [**`tyyoj-installer`**](https://github.com/toiyeuyuriiiiionlinejudge/tyyoj-installer) | All-in-one interactive & unattended HTTPS installer (`curl \| bash`) | Bash, Python |
 
 ---
 
